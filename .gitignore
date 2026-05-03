@@ -1,0 +1,73 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# ── Secrets / environment ──────────────────────────────────────────────────────
+.env
+.env.local
+.env*.local
+*.env
+
+# ── dependencies ──────────────────────────────────────────────────────────────
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+.venv/
+venv/
+model/output/
+model/Python/
+model/__pycache__/
+model/dataset/
+model/tmp_download/
+
+# Python installation folders at root
+Python/
+/Python/
+
+# Large binaries & generated assets
+*.pth
+chapter3_assets/
+Chapitre03_AvenAI.docx
+debug.log
+bun.lock
+
+# test scripts
+test_*.mjs
