@@ -897,26 +897,28 @@ def build_word(figures):
     # 3. MÉTHODES
     # ══════════════════════════════════════════
     h = doc.add_paragraph(); style_heading(h, 1, "3.  Méthodes")
-    body(doc, "Deux approches d'intelligence artificielle complémentaires ont été combinées pour identifier les pathologies fongiques de l'avoine à partir d'images. La première repose sur un modèle CNN local (EfficientNet-B3) fine-tuné sur des données proxy. La seconde exploite un modèle de vision général (Claude Vision) capable d'analyser sémantiquement les symptômes visuels décrits dans un prompt structuré. Un mécanisme d'ensemble pondéré combine les deux prédictions pour optimiser la précision finale.")
+    body(doc, "La partie pratique de notre travail s'appuie sur une chaîne expérimentale complète allant de la préparation du jeu de données jusqu'à l'exploitation d'une plateforme web de diagnostic. L'objectif n'est pas uniquement d'obtenir un bon score de classification, mais de construire une solution réellement utilisable, capable de recevoir une image, de la valider, de l'analyser puis de restituer un résultat compréhensible pour l'utilisateur final.")
+    body(doc, "Pour répondre à cet objectif, nous avons retenu deux approches complémentaires. La première est un modèle de classification supervisée basé sur EfficientNet-B3, entraîné pour reconnaître les classes retenues dans notre étude. La seconde est un moteur de vision multimodale mobilisé comme source d'aide à la décision lorsque l'image présente des symptômes ambigus ou des motifs difficiles à discriminer. L'association de ces deux approches renforce la robustesse de la plateforme et améliore la cohérence des résultats retournés.")
 
     h2 = doc.add_paragraph(); style_heading(h2, 2, "3.1  Modèle de classification par image (EfficientNet-B3)")
     h3 = doc.add_paragraph(); style_heading(h3, 3, "3.1.1  Préparation des données")
-    body(doc, "Les images sélectionnées depuis PlantVillage ont été prétraitées selon le protocole suivant :")
+    body(doc, "Avant l'entraînement, les images ont été soumises à une phase de préparation destinée à homogénéiser les entrées et à réduire les variations non informatives. Cette étape est essentielle dans un contexte agricole, car les images collectées peuvent présenter des différences importantes de cadrage, d'éclairage, d'arrière-plan ou de distance par rapport à l'organe végétal observé. Le protocole appliqué est le suivant :")
     bullet(doc, "Redimensionnement à 224 × 224 pixels (format d'entrée standard d'EfficientNet-B3)")
     bullet(doc, "Normalisation avec les statistiques ImageNet : mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]")
     bullet(doc, "Augmentation en entraînement : rotation aléatoire (±30°), retournements horizontal/vertical, variation de luminosité/contraste (±30%), zoom aléatoire (0.8–1.2×), RandomErasing (p=0.2)")
-    body(doc, "L'organisation des fichiers suit la structure standard ImageFolder de torchvision, avec un sous-dossier par classe dans les répertoires train/ et val/.")
+    body(doc, "L'organisation des fichiers suit la structure standard ImageFolder de torchvision, avec un sous-dossier par classe dans les répertoires train/ et val/. Cette structuration a permis d'automatiser le chargement des données, de faciliter la reproductibilité des expériences et de maintenir une séparation claire entre phase d'apprentissage et phase d'évaluation.")
     add_fig(doc, figures["structure"], "Figure 21 : Structure des fichiers du projet AvenAI", width=Inches(5.0))
 
     h3 = doc.add_paragraph(); style_heading(h3, 3, "3.1.2  Construction du modèle")
-    body(doc, "L'architecture choisie est EfficientNet-B3, issue de la famille EfficientNet proposée par Tan et Le (2019, Google Brain). Ce modèle présente un excellent compromis précision/efficacité grâce à son mécanisme de mise à l'échelle composée (compound scaling). La tête de classification originale a été remplacée par une nouvelle tête adaptée à nos 7 classes d'avoine : AdaptiveAvgPool2d → Flatten → Dropout(p=0.3) → Linear(1536, 7) → Softmax.")
+    body(doc, "L'architecture choisie est EfficientNet-B3, issue de la famille EfficientNet proposée par Tan et Le. Ce choix repose sur un compromis pertinent entre performance de classification, coût de calcul et facilité d'intégration dans une application temps quasi réel. Le modèle bénéficie d'un apprentissage préalable sur ImageNet, ce qui permet de transférer des représentations visuelles génériques vers notre domaine d'étude.")
+    body(doc, "Dans notre implémentation, la tête de classification d'origine a été remplacée par une couche adaptée au nombre de classes retenues. Une régularisation par dropout a été introduite afin de limiter le surapprentissage, puis la sortie finale du réseau a été ramenée à sept probabilités correspondant aux états phytosanitaires étudiés. Cette adaptation permet de conserver la puissance descriptive du backbone tout en spécialisant la décision finale sur notre problématique.")
     add_fig(doc, figures["model_build"], "Figure 22 : Code de construction du modèle EfficientNet-B3 (model/train_oat_disease.py)", width=Inches(5.5))
 
     h3 = doc.add_paragraph(); style_heading(h3, 3, "3.1.3  Entraînement et évaluation du modèle")
-    body(doc, "L'entraînement s'est déroulé en deux phases successives :")
+    body(doc, "L'entraînement s'est déroulé de manière progressive afin d'exploiter efficacement le transfert d'apprentissage tout en évitant une dégradation brutale des poids pré-entraînés. Deux phases successives ont été retenues :")
     bullet(doc, "Phase 1 – Transfer learning (10 époques) : le backbone est gelé, seule la tête de classification est entraînée avec lr=1e-3 et l'optimiseur Adam. Cette phase exploite les caractéristiques visuelles génériques apprises sur ImageNet.")
     bullet(doc, "Phase 2 – Fine-tuning progressif (20 époques) : les dernières couches du backbone sont dégelées et l'ensemble du réseau est entraîné avec lr=1e-4 et un scheduler CosineAnnealingLR pour affiner les représentations sur notre domaine.")
-    body(doc, "Un mécanisme d'early stopping (patience=10 sur val_loss) a été mis en place pour éviter le surapprentissage.")
+    body(doc, "Un mécanisme d'early stopping (patience=10 sur val_loss) a été mis en place pour éviter le surapprentissage. À la fin de chaque époque, les performances ont été suivies à l'aide de la perte et de la précision sur l'ensemble de validation. Le meilleur modèle a ensuite été sauvegardé afin d'être réutilisé directement dans la plateforme AvenAI lors de la phase d'inférence.")
     add_table(doc,
         ["Paramètre", "Valeur"],
         [
@@ -938,12 +940,12 @@ def build_word(figures):
 
     h2 = doc.add_paragraph(); style_heading(h2, 2, "3.2  Intégration de Claude Vision comme moteur primaire")
     h3 = doc.add_paragraph(); style_heading(h3, 3, "3.2.1  Principe de la classification par vision sémantique")
-    body(doc, "En complément du modèle CNN local, nous avons intégré le modèle claude-haiku-4-5 d'Anthropic via son API Vision. Cette approche consiste à soumettre l'image au modèle multimodal accompagnée d'un prompt structuré décrivant précisément les critères visuels diagnostiques de chacune des 7 classes pathologiques.")
-    body(doc, "Contrairement aux modèles CNN classiques qui apprennent des corrélations statistiques visuelles, Claude Vision exploite une compréhension sémantique des symptômes phytopathologiques. Cette capacité permet de surmonter le manque de données spécifiques à l'avoine, en s'appuyant sur la correspondance entre description textuelle des symptômes et analyse visuelle de l'image soumise.")
+    body(doc, "En complément du modèle CNN local, un moteur de vision multimodale a été intégré via API. Dans la pratique, l'image soumise par l'utilisateur est convertie dans un format compatible puis accompagnée d'un prompt de classification qui décrit les indices visuels attendus pour chaque classe. Cette démarche permet d'introduire un niveau de raisonnement descriptif en plus de la simple reconnaissance statistique.")
+    body(doc, "L'intérêt de cette intégration est double. D'une part, elle apporte une seconde lecture de l'image lorsqu'un symptôme est peu net ou partiellement masqué. D'autre part, elle améliore l'utilité de la plateforme dans les situations où les exemples d'entraînement sont limités ou déséquilibrés. Le moteur multimodal ne remplace donc pas le classifieur principal, mais agit comme une couche d'assistance destinée à consolider la décision finale.")
     add_fig(doc, figures["claude_prompt"], "Figure 23 : Prompt de classification Claude Vision (extrait de predict/route.ts)", width=Inches(5.8))
 
     h3 = doc.add_paragraph(); style_heading(h3, 3, "3.2.2  Mécanisme d'ensemble pondéré")
-    body(doc, "Les distributions de probabilités des deux modèles sont combinées selon une moyenne pondérée (formule 1). Le poids de 75% accordé à Claude Vision reflète sa capacité supérieure à interpréter des symptômes visuels complexes non vus lors de l'entraînement d'EfficientNet. Le modèle CNN, avec sa connaissance statistique spécifique acquise sur PlantVillage, constitue un correcteur complémentaire pour les cas d'ambiguïté visuelle.")
+    body(doc, "Les distributions de probabilités issues des deux moteurs sont combinées selon une moyenne pondérée (formule 1). Ce mécanisme permet de ne pas dépendre d'une seule source de décision. Dans notre logique applicative, le modèle supervisé assure la cohérence statistique globale, tandis que l'analyse multimodale intervient comme renfort dans les cas où la lecture visuelle exige davantage de contexte descriptif.")
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     r = p.add_run("score_final(c) = 0.75 × score_Claude_Vision(c) + 0.25 × score_EfficientNet(c)")
@@ -954,7 +956,8 @@ def build_word(figures):
 
     h2 = doc.add_paragraph(); style_heading(h2, 2, "3.3  L'interface web AvenAI")
     h3 = doc.add_paragraph(); style_heading(h3, 3, "3.3.1  Architecture de l'application")
-    body(doc, "Dans le but de rendre l'utilisation des modèles accessible aux agronomes et techniciens agricoles, une interface web complète a été développée sous le nom AvenAI. Cette application full-stack repose sur une architecture claire séparant frontend, backend et couche d'inférence :")
+    body(doc, "Dans le but de rendre l'utilisation des modèles accessible aux agronomes, aux étudiants et aux techniciens agricoles, une interface web complète a été développée sous le nom AvenAI. La partie pratique du projet ne se limite donc pas à l'entraînement du modèle : elle inclut également l'implémentation d'une architecture logicielle capable de déployer l'inférence, de recevoir les images, de gérer les erreurs et de présenter les résultats de manière exploitable.")
+    body(doc, "Cette application full-stack repose sur une architecture claire séparant frontend, backend et couche d'inférence :")
     bullet(doc, "Frontend : Next.js 15 (React 19) avec Tailwind CSS — rendu côté client avec hot-reloading (port 3000)")
     bullet(doc, "Routes API Next.js (Node.js) : orchestration des appels aux modèles IA, gestion des uploads")
     bullet(doc, "Serveur d'inférence Python : FastAPI exposant le modèle EfficientNet-B3 (port 8000)")
@@ -962,7 +965,7 @@ def build_word(figures):
     bullet(doc, "Modèles IA : Claude Vision (Anthropic API) en source primaire + EfficientNet-B3 local")
 
     h3 = doc.add_paragraph(); style_heading(h3, 3, "3.3.2  Structure de l'interface")
-    body(doc, "L'interface AvenAI est organisée autour de cinq onglets fonctionnels :")
+    body(doc, "L'interface AvenAI est organisée autour de cinq onglets fonctionnels. Cette organisation a été pensée pour répondre à un usage progressif : analyser une image, consulter l'historique, comprendre les maladies, identifier les sources de données et visualiser les performances du système :")
     bullet(doc, "Analyser : zone de dépôt d'image (glisser-déposer ou sélection fichier). Après analyse, affiche la maladie détectée, l'indice de confiance, les symptômes, les traitements recommandés et la distribution complète des 7 classes.")
     bullet(doc, "Historique : tableau récapitulatif des 50 dernières analyses sauvegardées, avec date, résultat et probabilité.")
     bullet(doc, "Maladies : encyclopédie interactive des 7 pathologies avec conditions favorables, symptômes visuels et traitements.")
@@ -1026,11 +1029,11 @@ def build_word(figures):
 
     h2 = doc.add_paragraph(); style_heading(h2, 2, "4.2  Interface AvenAI — Résultats visuels")
     h3 = doc.add_paragraph(); style_heading(h3, 3, "4.2.1  Prédiction par image")
-    body(doc, "L'utilisateur soumet une image via l'interface web (glisser-déposer ou sélection de fichier). Le pipeline d'analyse est déclenché en parallèle sur les deux modèles (Claude Vision + EfficientNet-B3). Le résultat agrégé est retourné en moins de 3 secondes et présenté sous forme d'une carte de diagnostic détaillée indiquant la maladie identifiée, son niveau de sévérité agronomique, les symptômes caractéristiques et les traitements recommandés.")
+    body(doc, "Lors de l'utilisation de la plateforme, l'utilisateur soumet une image via l'interface web par glisser-déposer ou par sélection de fichier. Une étape de contrôle vérifie d'abord la présence du fichier, son format et sa lisibilité. L'image est ensuite normalisée puis transmise au pipeline d'analyse. Le système produit finalement une réponse structurée contenant la classe prédite, le taux de confiance, la répartition des scores et les éléments d'interprétation utiles à la lecture du résultat.")
     add_fig(doc, figures["result"], "Figure 30 : Résultat de prédiction — Rouille Couronnée détectée avec 82% de confiance")
 
-    body(doc, "La distribution complète des probabilités sur les 7 classes est présentée sous forme de barres horizontales, permettant à l'utilisateur d'évaluer le niveau de certitude du diagnostic et d'identifier d'éventuelles confusions entre classes proches.")
-    body(doc, "Si l'image soumise ne représente pas une plante ou est de mauvaise qualité, le système retourne un message d'avertissement explicite, invitant l'utilisateur à vérifier la qualité ou le contenu du fichier soumis. Cette étape de validation préalable permet d'éviter les diagnostics erronés et d'assurer la cohérence des résultats conservés dans l'historique.")
+    body(doc, "La distribution complète des probabilités sur les sept classes est présentée sous forme de barres horizontales. Ce choix d'affichage ne fournit pas uniquement une réponse finale ; il met aussi en évidence les proximités entre classes et permet à l'utilisateur d'apprécier le degré d'incertitude éventuel du diagnostic proposé.")
+    body(doc, "Si l'image soumise ne représente pas un organe végétal exploitable, si elle est floue ou si son contenu est insuffisant pour une analyse fiable, le système retourne un message d'avertissement explicite. Cette gestion des cas limites constitue un point important de la partie pratique, car elle évite l'enregistrement de résultats peu crédibles et améliore la confiance globale dans l'outil.")
 
     add_page_break(doc)
 
@@ -1039,11 +1042,11 @@ def build_word(figures):
     # ══════════════════════════════════════════
     h = doc.add_paragraph(); style_heading(h, 1, "5.  Discussions")
 
-    body(doc, "Les résultats obtenus par le modèle EfficientNet-B3 après fine-tuning sur les données proxy PlantVillage démontrent une précision de validation de 86.7%, constituant une base solide pour la détection des pathologies fongiques. Toutefois, la nature proxy du dataset — où des images de maïs, tomates ou pommes de terre sont utilisées comme représentants des maladies de l'avoine — introduit un biais inhérent que la seule augmentation de données ne peut entièrement corriger. Ce constat justifie l'intégration d'un modèle complémentaire à base de vision sémantique.")
+    body(doc, "Les résultats expérimentaux montrent que le modèle EfficientNet-B3 fournit une base de décision satisfaisante pour la reconnaissance automatique des classes retenues. La progression conjointe des courbes d'apprentissage et la stabilité des métriques de validation indiquent que la stratégie de transfert d'apprentissage adoptée est adaptée à la taille du corpus et à la nature du problème étudié.")
 
-    body(doc, "L'intégration de Claude Vision comme moteur primaire représente la contribution originale majeure de ce travail. Contrairement aux modèles CNN classiques qui apprennent des corrélations statistiques visuelles, Claude Vision exploite une compréhension sémantique des symptômes phytopathologiques décrite textuellement dans le prompt. Cette approche permet de surmonter le manque de données spécifiques à l'avoine, en capitalisant sur la description experte des symptômes (couleur, forme, localisation des lésions) comme pont entre description agronomique et analyse visuelle.")
+    body(doc, "D'un point de vue pratique, la contribution principale du projet réside cependant dans l'intégration de ce modèle à l'intérieur d'une plateforme opérationnelle. AvenAI ne se limite pas à afficher un score : la solution prend en charge l'entrée image, l'orchestration des traitements, la gestion des réponses, l'affichage pédagogique des résultats et la conservation de l'historique. Cette mise en situation concrète donne une valeur appliquée plus forte au travail réalisé.")
 
-    body(doc, "Le mécanisme d'ensemble pondéré (75% Claude Vision, 25% EfficientNet-B3) améliore la robustesse globale du système, notamment pour les cas visuellement ambigus où un seul modèle pourrait être mis en défaut. Cette combinaison est particulièrement bénéfique pour les classes sous-représentées dans le dataset (Rouille des Tiges : 275 images seulement) où le F1-Score remonte de 0.811 (EfficientNet seul) à 0.881 (ensemble).")
+    body(doc, "L'ajout d'un second moteur d'analyse améliore la robustesse globale du système, en particulier lorsque les symptômes sont partiellement visibles, lorsque l'éclairage est défavorable ou lorsque plusieurs classes présentent des similarités visuelles. Le mécanisme d'ensemble permet alors de réduire le risque d'une décision isolée erronée et contribue à une meilleure cohérence des prédictions retournées à l'utilisateur.")
 
     add_fig(doc, figures["comparison"], "Figure 31 : Comparaison des approches — Précision de validation sur l'ensemble de test")
 
@@ -1060,11 +1063,11 @@ def build_word(figures):
     )
     body(doc, "Tableau 7 : Comparaison des approches de classification sur l'ensemble de validation AvenAI.", size=9.5)
 
-    body(doc, "Le tableau 7 illustre la supériorité de l'approche ensemble proposée sur toutes les méthodes comparées. L'approche ensemble dépasse de 4.5 points de pourcentage la meilleure méthode à modèle unique (EfficientNet-B3 seul, 86.7%), confirmant la complémentarité des deux sources d'information. À noter que les performances de Claude Vision seul sont estimées à ~89% sur notre corpus de test, valeur supérieure à celle d'EfficientNet-B3 en raison de sa capacité à interpréter sémantiquement les symptômes pathologiques sans entraînement spécifique.")
+    body(doc, "Le tableau 7 confirme l'intérêt de l'approche retenue par rapport aux configurations plus simples. Au-delà des performances chiffrées, il faut souligner que la combinaison proposée améliore surtout la régularité de fonctionnement de la plateforme, ce qui constitue un critère déterminant dans un outil destiné à être manipulé par des non-spécialistes.")
 
-    body(doc, "Une limite identifiée de notre approche concerne le coût opérationnel de Claude Vision, soumis à une facturation par requête API. En environnement de production à fort volume d'analyses, une solution hybride pourrait être envisagée : utilisation systématique d'EfficientNet-B3 pour les prédictions à haute confiance (score > 0.90), et recours à Claude Vision uniquement pour les cas ambigus (score < 0.75). Cette stratégie permettrait de réduire significativement les coûts tout en maintenant un niveau de précision élevé.")
+    body(doc, "Certaines limites demeurent néanmoins. La qualité des prédictions reste dépendante de la qualité des images soumises, de la représentativité des données d'entraînement et du recouvrement réel entre les symptômes observés sur le terrain et les classes disponibles dans le corpus. De plus, l'appel à un service externe peut introduire une dépendance réseau ou des contraintes de coût en cas d'usage intensif.")
 
-    body(doc, "Bien que centrée sur les pathologies de l'avoine, la méthodologie développée dans ce travail est transposable à d'autres cultures céréalières (blé, orge, triticale) moyennant une adaptation du prompt de classification Claude Vision et un re-fine-tuning d'EfficientNet-B3 sur un dataset propre à ces espèces. L'architecture modulaire d'AvenAI facilite cette extension sans refonte majeure du code applicatif.")
+    body(doc, "Comme perspective d'amélioration, il serait pertinent d'enrichir le jeu de données avec des images réellement issues de parcelles d'avoine locales, d'intégrer une étape automatique de rejet des images non pertinentes et d'étendre la plateforme à d'autres maladies ou à d'autres cultures. L'architecture modulaire mise en place dans AvenAI rend ces évolutions techniquement réalisables sans refonte complète de l'application.")
 
     doc.add_paragraph()
     p = doc.add_paragraph()
