@@ -1,0 +1,377 @@
+2026-03-05T11:53:41.072Z [console][error] ./orchids-projects/tomato-pinniped/src/app/page.tsx:4:1
+Export GROWTH_STAGES doesn't exist in target module
+  2 |
+  3 | import { useState } from "react";
+> 4 | import { DISEASES, GROWTH_STAGES, DATASET_INFO, predictDiseases, type PredictionInput, type PredictionResult } from "@/lib/diseases";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Wheat, FlaskConical, Database, ChartBar, AlertTriangle, CheckCircle, Info, ExternalLink, ChevronDown, ChevronUp, Leaf, Thermometer, Droplets, Wind, CloudRain, Clock } from "lucide-react";
+  6 |
+  7 | const RISK_COLORS = {
+
+The export GROWTH_STAGES was not found in module [project]/orchids-projects/tomato-pinniped/src/lib/diseases.ts [app-client] (ecmascript).
+Did you mean to import REAL_DATASETS?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component Browser]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component SSR]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+2026-03-05T11:53:41.072Z [console][error] ./orchids-projects/tomato-pinniped/src/app/page.tsx:4:1
+Export GROWTH_STAGES doesn't exist in target module
+  2 |
+  3 | import { useState } from "react";
+> 4 | import { DISEASES, GROWTH_STAGES, DATASET_INFO, predictDiseases, type PredictionInput, type PredictionResult } from "@/lib/diseases";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Wheat, FlaskConical, Database, ChartBar, AlertTriangle, CheckCircle, Info, ExternalLink, ChevronDown, ChevronUp, Leaf, Thermometer, Droplets, Wind, CloudRain, Clock } from "lucide-react";
+  6 |
+  7 | const RISK_COLORS = {
+
+The export GROWTH_STAGES was not found in module [project]/orchids-projects/tomato-pinniped/src/lib/diseases.ts [app-ssr] (ecmascript).
+Did you mean to import REAL_DATASETS?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component Browser]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component SSR]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+2026-03-05T11:53:41.072Z [console][error] ./orchids-projects/tomato-pinniped/src/app/page.tsx:4:1
+Export predictDiseases doesn't exist in target module
+  2 |
+  3 | import { useState } from "react";
+> 4 | import { DISEASES, GROWTH_STAGES, DATASET_INFO, predictDiseases, type PredictionInput, type PredictionResult } from "@/lib/diseases";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Wheat, FlaskConical, Database, ChartBar, AlertTriangle, CheckCircle, Info, ExternalLink, ChevronDown, ChevronUp, Leaf, Thermometer, Droplets, Wind, CloudRain, Clock } from "lucide-react";
+  6 |
+  7 | const RISK_COLORS = {
+
+The export predictDiseases was not found in module [project]/orchids-projects/tomato-pinniped/src/lib/diseases.ts [app-client] (ecmascript).
+Did you mean to import REAL_DATASETS?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component Browser]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component SSR]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+2026-03-05T11:53:41.072Z [console][error] ./orchids-projects/tomato-pinniped/src/app/page.tsx:4:1
+Export predictDiseases doesn't exist in target module
+  2 |
+  3 | import { useState } from "react";
+> 4 | import { DISEASES, GROWTH_STAGES, DATASET_INFO, predictDiseases, type PredictionInput, type PredictionResult } from "@/lib/diseases";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Wheat, FlaskConical, Database, ChartBar, AlertTriangle, CheckCircle, Info, ExternalLink, ChevronDown, ChevronUp, Leaf, Thermometer, Droplets, Wind, CloudRain, Clock } from "lucide-react";
+  6 |
+  7 | const RISK_COLORS = {
+
+The export predictDiseases was not found in module [project]/orchids-projects/tomato-pinniped/src/lib/diseases.ts [app-ssr] (ecmascript).
+Did you mean to import REAL_DATASETS?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component Browser]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component SSR]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+2026-03-05T11:53:40.902Z [console][error] ./orchids-projects/tomato-pinniped/src/app/page.tsx:4:1
+Export DISEASES doesn't exist in target module
+  2 |
+  3 | import { useState } from "react";
+> 4 | import { DISEASES, GROWTH_STAGES, DATASET_INFO, predictDiseases, type PredictionInput, type PredictionResult } from "@/lib/diseases";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Wheat, FlaskConical, Database, ChartBar, AlertTriangle, CheckCircle, Info, ExternalLink, ChevronDown, ChevronUp, Leaf, Thermometer, Droplets, Wind, CloudRain, Clock } from "lucide-react";
+  6 |
+  7 | const RISK_COLORS = {
+
+The export DISEASES was not found in module [project]/orchids-projects/tomato-pinniped/src/lib/diseases.ts [app-ssr] (ecmascript).
+Did you mean to import DISEASE_CLASSES?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component Browser]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component SSR]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+2026-03-05T11:53:40.902Z [console][error] ./orchids-projects/tomato-pinniped/src/app/page.tsx:4:1
+Export GROWTH_STAGES doesn't exist in target module
+  2 |
+  3 | import { useState } from "react";
+> 4 | import { DISEASES, GROWTH_STAGES, DATASET_INFO, predictDiseases, type PredictionInput, type PredictionResult } from "@/lib/diseases";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Wheat, FlaskConical, Database, ChartBar, AlertTriangle, CheckCircle, Info, ExternalLink, ChevronDown, ChevronUp, Leaf, Thermometer, Droplets, Wind, CloudRain, Clock } from "lucide-react";
+  6 |
+  7 | const RISK_COLORS = {
+
+The export GROWTH_STAGES was not found in module [project]/orchids-projects/tomato-pinniped/src/lib/diseases.ts [app-client] (ecmascript).
+Did you mean to import REAL_DATASETS?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component Browser]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component SSR]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+2026-03-05T11:53:41.071Z [console][error] ./orchids-projects/tomato-pinniped/src/app/page.tsx:4:1
+Export DATASET_INFO doesn't exist in target module
+  2 |
+  3 | import { useState } from "react";
+> 4 | import { DISEASES, GROWTH_STAGES, DATASET_INFO, predictDiseases, type PredictionInput, type PredictionResult } from "@/lib/diseases";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Wheat, FlaskConical, Database, ChartBar, AlertTriangle, CheckCircle, Info, ExternalLink, ChevronDown, ChevronUp, Leaf, Thermometer, Droplets, Wind, CloudRain, Clock } from "lucide-react";
+  6 |
+  7 | const RISK_COLORS = {
+
+The export DATASET_INFO was not found in module [project]/orchids-projects/tomato-pinniped/src/lib/diseases.ts [app-client] (ecmascript).
+Did you mean to import REAL_DATASETS?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component Browser]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component SSR]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+2026-03-05T11:53:41.072Z [console][error] ./orchids-projects/tomato-pinniped/src/app/page.tsx:4:1
+Export DISEASES doesn't exist in target module
+  2 |
+  3 | import { useState } from "react";
+> 4 | import { DISEASES, GROWTH_STAGES, DATASET_INFO, predictDiseases, type PredictionInput, type PredictionResult } from "@/lib/diseases";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Wheat, FlaskConical, Database, ChartBar, AlertTriangle, CheckCircle, Info, ExternalLink, ChevronDown, ChevronUp, Leaf, Thermometer, Droplets, Wind, CloudRain, Clock } from "lucide-react";
+  6 |
+  7 | const RISK_COLORS = {
+
+The export DISEASES was not found in module [project]/orchids-projects/tomato-pinniped/src/lib/diseases.ts [app-ssr] (ecmascript).
+Did you mean to import DISEASE_CLASSES?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component Browser]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component SSR]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+2026-03-05T11:53:41.073Z [console][error] ./orchids-projects/tomato-pinniped/src/app/page.tsx:4:1
+Export predictDiseases doesn't exist in target module
+  2 |
+  3 | import { useState } from "react";
+> 4 | import { DISEASES, GROWTH_STAGES, DATASET_INFO, predictDiseases, type PredictionInput, type PredictionResult } from "@/lib/diseases";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Wheat, FlaskConical, Database, ChartBar, AlertTriangle, CheckCircle, Info, ExternalLink, ChevronDown, ChevronUp, Leaf, Thermometer, Droplets, Wind, CloudRain, Clock } from "lucide-react";
+  6 |
+  7 | const RISK_COLORS = {
+
+The export predictDiseases was not found in module [project]/orchids-projects/tomato-pinniped/src/lib/diseases.ts [app-client] (ecmascript).
+Did you mean to import REAL_DATASETS?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component Browser]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component SSR]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+2026-03-05T11:53:41.073Z [console][error] ./orchids-projects/tomato-pinniped/src/app/page.tsx:4:1
+Export predictDiseases doesn't exist in target module
+  2 |
+  3 | import { useState } from "react";
+> 4 | import { DISEASES, GROWTH_STAGES, DATASET_INFO, predictDiseases, type PredictionInput, type PredictionResult } from "@/lib/diseases";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Wheat, FlaskConical, Database, ChartBar, AlertTriangle, CheckCircle, Info, ExternalLink, ChevronDown, ChevronUp, Leaf, Thermometer, Droplets, Wind, CloudRain, Clock } from "lucide-react";
+  6 |
+  7 | const RISK_COLORS = {
+
+The export predictDiseases was not found in module [project]/orchids-projects/tomato-pinniped/src/lib/diseases.ts [app-ssr] (ecmascript).
+Did you mean to import REAL_DATASETS?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component Browser]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component SSR]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+2026-03-05T11:53:40.902Z [console][error] ./orchids-projects/tomato-pinniped/src/app/page.tsx:4:1
+Export GROWTH_STAGES doesn't exist in target module
+  2 |
+  3 | import { useState } from "react";
+> 4 | import { DISEASES, GROWTH_STAGES, DATASET_INFO, predictDiseases, type PredictionInput, type PredictionResult } from "@/lib/diseases";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Wheat, FlaskConical, Database, ChartBar, AlertTriangle, CheckCircle, Info, ExternalLink, ChevronDown, ChevronUp, Leaf, Thermometer, Droplets, Wind, CloudRain, Clock } from "lucide-react";
+  6 |
+  7 | const RISK_COLORS = {
+
+The export GROWTH_STAGES was not found in module [project]/orchids-projects/tomato-pinniped/src/lib/diseases.ts [app-client] (ecmascript).
+Did you mean to import REAL_DATASETS?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component Browser]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component SSR]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+2026-03-05T11:53:41.071Z [console][error] ./orchids-projects/tomato-pinniped/src/app/page.tsx:4:1
+Export DATASET_INFO doesn't exist in target module
+  2 |
+  3 | import { useState } from "react";
+> 4 | import { DISEASES, GROWTH_STAGES, DATASET_INFO, predictDiseases, type PredictionInput, type PredictionResult } from "@/lib/diseases";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Wheat, FlaskConical, Database, ChartBar, AlertTriangle, CheckCircle, Info, ExternalLink, ChevronDown, ChevronUp, Leaf, Thermometer, Droplets, Wind, CloudRain, Clock } from "lucide-react";
+  6 |
+  7 | const RISK_COLORS = {
+
+The export DATASET_INFO was not found in module [project]/orchids-projects/tomato-pinniped/src/lib/diseases.ts [app-client] (ecmascript).
+Did you mean to import REAL_DATASETS?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component Browser]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component SSR]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+2026-03-05T11:53:41.072Z [console][error] ./orchids-projects/tomato-pinniped/src/app/page.tsx:4:1
+Export DISEASES doesn't exist in target module
+  2 |
+  3 | import { useState } from "react";
+> 4 | import { DISEASES, GROWTH_STAGES, DATASET_INFO, predictDiseases, type PredictionInput, type PredictionResult } from "@/lib/diseases";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Wheat, FlaskConical, Database, ChartBar, AlertTriangle, CheckCircle, Info, ExternalLink, ChevronDown, ChevronUp, Leaf, Thermometer, Droplets, Wind, CloudRain, Clock } from "lucide-react";
+  6 |
+  7 | const RISK_COLORS = {
+
+The export DISEASES was not found in module [project]/orchids-projects/tomato-pinniped/src/lib/diseases.ts [app-ssr] (ecmascript).
+Did you mean to import DISEASE_CLASSES?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component Browser]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component SSR]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+2026-03-05T11:53:41.073Z [console][error] ./orchids-projects/tomato-pinniped/src/app/page.tsx:4:1
+Export predictDiseases doesn't exist in target module
+  2 |
+  3 | import { useState } from "react";
+> 4 | import { DISEASES, GROWTH_STAGES, DATASET_INFO, predictDiseases, type PredictionInput, type PredictionResult } from "@/lib/diseases";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Wheat, FlaskConical, Database, ChartBar, AlertTriangle, CheckCircle, Info, ExternalLink, ChevronDown, ChevronUp, Leaf, Thermometer, Droplets, Wind, CloudRain, Clock } from "lucide-react";
+  6 |
+  7 | const RISK_COLORS = {
+
+The export predictDiseases was not found in module [project]/orchids-projects/tomato-pinniped/src/lib/diseases.ts [app-client] (ecmascript).
+Did you mean to import REAL_DATASETS?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component Browser]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component SSR]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+2026-03-05T11:53:41.073Z [console][error] ./orchids-projects/tomato-pinniped/src/app/page.tsx:4:1
+Export predictDiseases doesn't exist in target module
+  2 |
+  3 | import { useState } from "react";
+> 4 | import { DISEASES, GROWTH_STAGES, DATASET_INFO, predictDiseases, type PredictionInput, type PredictionResult } from "@/lib/diseases";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Wheat, FlaskConical, Database, ChartBar, AlertTriangle, CheckCircle, Info, ExternalLink, ChevronDown, ChevronUp, Leaf, Thermometer, Droplets, Wind, CloudRain, Clock } from "lucide-react";
+  6 |
+  7 | const RISK_COLORS = {
+
+The export predictDiseases was not found in module [project]/orchids-projects/tomato-pinniped/src/lib/diseases.ts [app-ssr] (ecmascript).
+Did you mean to import REAL_DATASETS?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component Browser]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component SSR]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+2026-03-05T11:53:41.073Z [console][error] ./orchids-projects/tomato-pinniped/src/app/page.tsx:4:1
+Export predictDiseases doesn't exist in target module
+  2 |
+  3 | import { useState } from "react";
+> 4 | import { DISEASES, GROWTH_STAGES, DATASET_INFO, predictDiseases, type PredictionInput, type PredictionResult } from "@/lib/diseases";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Wheat, FlaskConical, Database, ChartBar, AlertTriangle, CheckCircle, Info, ExternalLink, ChevronDown, ChevronUp, Leaf, Thermometer, Droplets, Wind, CloudRain, Clock } from "lucide-react";
+  6 |
+  7 | const RISK_COLORS = {
+
+The export predictDiseases was not found in module [project]/orchids-projects/tomato-pinniped/src/lib/diseases.ts [app-ssr] (ecmascript).
+Did you mean to import REAL_DATASETS?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component Browser]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Client Component SSR]
+    ./orchids-projects/tomato-pinniped/src/app/page.tsx [Server Component]
+2026-03-05T11:55:46.299Z [console][log] [Fast Refresh] rebuilding
+2026-03-05T11:55:47.123Z [console][log] [Fast Refresh] done in 897ms
+2026-03-05T11:56:03.725Z [console][log] [Fast Refresh] rebuilding
+2026-03-05T11:56:03.913Z [console][log] [Fast Refresh] done in 289ms
+2026-03-05T12:31:48.450Z [console][warn] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+2026-03-05T12:31:48.488Z [console][log] __ORCHIDS_NAVIGATE__ http://localhost:3000/
+2026-03-05T12:31:48.488Z [console][debug] __ORCHIDS_NAVIGATE__ http://localhost:3000/
+2026-03-05T12:33:15.731Z [network][POST 200] /api/predict
+  request: [FormData]
+  response: {"topClass":{"id":"septoria","probability":0.9998578368674926,"label":"Septoriose / Taches Foliaires","color":"#0891b2","severity":"Modérée","description":"Taches brunes ou jaunâtres causées par Septoria spp. ou Alternaria. Nécrose progressive des feuilles basses vers le haut.","treatment":["Fongicides strobilurines (azoxystrobine, kresoxim-méthyl)","Retirer les débris végétaux en fin de saison","Éviter l'irrigation par aspersion","Rotation biennale avec légumineuses"]},"isHealthy":false,"results":[{"id":"septoria","probability":0.9998578368674926,"label":"Septoriose / Taches Foliaires","color":"#0891b2","severity":"Modérée","description":"Taches brunes ou jaunâtres causées par Septoria spp. ou Alternaria. Nécrose progressive des feuilles basses vers le haut.","treatment":["Fongicides strobilurines (azoxystrobine, kresoxim-méthyl)","Retirer les débris végétaux en fin de saison","Éviter l'irrigation par aspersion","Rotation biennale avec légumineuses"]},{"id":"crown_rust","probability":0.00009714558575997317,"label":"Rouille Couronnée","color":"#d97706","severity":"Très élevée","description":"Causée par Puccinia coronata. Pustules orangées sur le dessus des feuilles, réduisant fortement la photosynthèse.","treatment":["Appliquer un fongicide triazole (propiconazole, tébuconazole)","Retirer et brûler les feuilles infectées","Utiliser des variétés résistantes (gènes Pc)","Traitement préventif en période humide"]},{"id":"healthy","probability":0.000029268761391735814,"label":"Plante Saine","color":"#16a34a","severity":"Aucune","description":"Aucun signe de maladie détecté. La plante présente une bonne santé foliaire.","treatment":["Maintenir un arrosage régulier et adapté","Surveiller l'apparition de nouveaux symptômes","Assurer une bonne ventilation entre les plants"]},{"id":"powdery_mildew","probability":0.000015748785355617374,"label":"Oïdium","color":"#6b7280","severity":"Modérée","description":"Causé par Blumeria graminis. Dépôts blancs poudreux sur les feuilles, r... [truncated]
+2026-03-05T12:55:31.858Z [console][warn] [Fast Refresh] rebuilding
+2026-03-05T12:55:32.086Z [console][warn] [Fast Refresh] done in 334ms
+2026-03-05T12:55:32.224Z [console][warn] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+2026-03-05T12:55:32.275Z [console][log] __ORCHIDS_NAVIGATE__ http://localhost:3000/
+2026-03-05T12:55:32.275Z [console][debug] __ORCHIDS_NAVIGATE__ http://localhost:3000/
+2026-03-05T13:01:57.776Z [console][log] [Fast Refresh] rebuilding
+2026-03-05T13:01:57.777Z [console][log] [Fast Refresh] done in 101ms
+2026-03-05T13:01:58.142Z [console][log] [Fast Refresh] rebuilding
+2026-03-05T13:01:58.143Z [console][log] [Fast Refresh] done in 111ms
+2026-03-05T13:02:30.680Z [console][log] [Fast Refresh] rebuilding
+2026-03-05T13:02:30.748Z [console][log] [Fast Refresh] done in 138ms
+2026-03-05T13:04:58.962Z [console][log] [Fast Refresh] rebuilding
+2026-03-05T13:04:59.028Z [console][log] [Fast Refresh] done in 168ms
+2026-03-05T13:07:21.853Z [console][log] [Fast Refresh] rebuilding
+2026-03-05T13:07:22.114Z [console][log] [Fast Refresh] done in 332ms
